@@ -1,0 +1,48 @@
+{
+  "name": "@myadion/terminal",
+  "version": "0.1.0",
+  "description": "Adion Terminal : encaisser en présentiel (Tap to Pay) sur un compte Adion Pay, depuis une application React Native.",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "src",
+    "lib",
+    "android/build.gradle",
+    "android/src",
+    "android/core",
+    "ios",
+    "myadion-terminal.podspec",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "sync-core": "node scripts/sync-core.mjs",
+    "prepack": "npm run sync-core && npm run build"
+  },
+  "keywords": ["adion", "adion-pay", "tap-to-pay", "terminal", "react-native", "paiement"],
+  "homepage": "https://docs.myadion.com/api/tap-to-pay",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myadion/sdk-terminal.git",
+    "directory": "react-native"
+  },
+  "license": "MIT",
+  "author": "Adion <help@myadion.com>",
+  "peerDependencies": {
+    "react": "*",
+    "react-native": ">=0.74"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "react": "18.3.1",
+    "react-native": "0.76.9",
+    "typescript": "^5.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

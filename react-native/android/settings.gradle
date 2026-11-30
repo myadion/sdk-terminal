@@ -1,0 +1,2 @@
+// Pour construire le pont seul pendant le développement (une application le construit avec elle).
+rootProject.name = "myadion-terminal"

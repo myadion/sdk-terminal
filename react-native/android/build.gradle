@@ -1,0 +1,63 @@
+// @myadion/terminal pour React Native, côté Android : le pont vers la bibliothèque Adion Terminal.
+// Le cœur Android est copié dans ce paquet à la publication (scripts/sync-core.mjs) : un seul paquet à installer.
+
+buildscript {
+    ext.adionKotlinVersion = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : "2.0.21"
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.7.3"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${adionKotlinVersion}"
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+def safeExtGet(prop, fallback) {
+    rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback
+}
+
+android {
+    namespace "eu.myadion.terminal.reactnative"
+    compileSdkVersion safeExtGet("compileSdkVersion", 35)
+
+    defaultConfig {
+        minSdkVersion Math.max(safeExtGet("minSdkVersion", 26), 26)
+        targetSdkVersion safeExtGet("targetSdkVersion", 35)
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    sourceSets {
+        main {
+            // Le cœur Android : copié ici à la publication, lu dans le dépôt pendant le développement.
+            java.srcDirs += ["src/main/kotlin", "core/kotlin"]
+            if (file("../../android/src/main/kotlin").exists() && !file("core/kotlin").exists()) {
+                java.srcDirs += ["../../android/src/main/kotlin"]
+            }
+        }
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android:${safeExtGet('reactNativeVersion', '+')}"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"
+    // Le moteur de paiement en présentiel, le seul certifié pour la plateforme d'Adion Pay.
+    implementation "com.stripe:stripeterminal-core:5.8.0"
+    implementation "com.stripe:stripeterminal-taptopay:5.8.0"
+}

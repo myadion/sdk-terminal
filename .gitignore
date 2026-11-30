@@ -1,0 +1,14 @@
+node_modules/
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+.DS_Store
+.build/
+.swiftpm/
+
+# Copiés à la publication par react-native/scripts/sync-core.mjs
+react-native/android/core/
+react-native/ios/Core/
+react-native/lib/

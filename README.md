@@ -5,7 +5,7 @@ Encaisser en présentiel avec **Adion Pay**, depuis votre application : le tél�
 | Plateforme | Paquet | Dossier |
 | --- | --- | --- |
 | React Native | `@myadion/terminal` sur npm | [`react-native/`](react-native) |
-| Android (Kotlin) | `eu.myadion:terminal` | [`android/`](android) |
+| Android (Kotlin) | `com.github.myadion:sdk-terminal` sur JitPack | [`android/`](android) |
 | iOS (Swift) | paquet Swift `AdionTerminal` | [`ios/`](ios) |
 
 Le guide complet : **[docs.myadion.com/api/tap-to-pay](https://docs.myadion.com/api/tap-to-pay)**. Chaque route de l'API est décrite sur [adion-api.eu](https://adion-api.eu), groupe **Pay**.
@@ -52,7 +52,7 @@ Codes d'erreur : `not_initialized`, `not_connected`, `unsupported_device`, `perm
 
 - Android : `cd android && ./gradlew assembleRelease`.
 - React Native : `cd react-native && npm install && npm run typecheck`. `npm pack` copie les cœurs Android et iOS dans le paquet (`scripts/sync-core.mjs`).
-- iOS : `cd ios && swift build` sur un Mac avec Xcode.
+- iOS : `swift build` à la racine, sur un Mac avec Xcode (le `Package.swift` est à la racine pour le gestionnaire de paquets Swift).
 
 ## Licence
 

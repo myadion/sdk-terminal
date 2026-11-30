@@ -18,7 +18,7 @@ let package = Package(
         .target(
             name: "AdionTerminal",
             dependencies: [.product(name: "StripeTerminal", package: "stripe-terminal-ios")],
-            path: "Sources/AdionTerminal"
+            path: "ios/Sources/AdionTerminal"
         ),
     ]
 )

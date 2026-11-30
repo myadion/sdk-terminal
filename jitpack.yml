@@ -1,0 +1,5 @@
+# JitPack construit la bibliothèque Android depuis android/ et la sert sous com.github.myadion:sdk-terminal.
+jdk:
+  - openjdk17
+install:
+  - cd android && chmod +x gradlew && ./gradlew publishReleasePublicationToMavenLocal

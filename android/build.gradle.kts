@@ -7,7 +7,7 @@ plugins {
     `maven-publish`
 }
 
-group = "eu.myadion"
+group = "com.github.myadion"
 version = "0.1.0"
 
 android {
@@ -50,8 +50,9 @@ dependencies {
 publishing {
     publications {
         register<MavenPublication>("release") {
-            groupId = "eu.myadion"
-            artifactId = "terminal"
+            // Servi par JitPack depuis le depot public myadion/sdk-terminal.
+            groupId = "com.github.myadion"
+            artifactId = "sdk-terminal"
             version = project.version.toString()
             afterEvaluate { from(components["release"]) }
             pom {
